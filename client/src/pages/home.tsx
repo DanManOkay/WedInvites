@@ -15,6 +15,7 @@ import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Calendar, Clock, MapPin, Heart, HeartCrack, Church, Utensils, Instagram, Facebook, Mail, Menu, X } from "lucide-react";
 import couplePhoto from "@assets/DSC06483_1754420233526.jpg";
 import dressCodePhoto from "@assets/DSC06496_1754423222912.jpg";
+import accommodationPhoto from "@assets/DSC06499_1754423483922.jpg";
 
 export default function Home() {
   const [showGuestCount, setShowGuestCount] = useState(false);
@@ -298,14 +299,14 @@ export default function Home() {
                 alt="Cherise and Gerhard showing engagement ring" 
                 className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg" 
               />
-              <h4 className="font-playfair text-xl font-semibold mb-2">Dress Code</h4>
-              <p className="text-gray-600">Cocktail Attire</p>
+              <h4 className="font-playfair text-xl font-semibold mb-2">Kleredrag</h4>
+              <p className="text-gray-600">Semi-formeel (geen denims)</p>
             </div>
 
             <div className="text-center">
               <img 
-                src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Romantic wedding venue" 
+                src={accommodationPhoto} 
+                alt="Cherise and Gerhard relaxing together outdoors" 
                 className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg" 
               />
               <h4 className="font-playfair text-xl font-semibold mb-2">Accommodations</h4>
