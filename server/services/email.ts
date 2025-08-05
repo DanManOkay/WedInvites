@@ -24,6 +24,8 @@ class EmailService {
       
       const attendanceStatus = rsvp.attendance === 'yes' ? 'ACCEPTED' : 'DECLINED';
       const guestCountText = rsvp.guestCount ? ` (${rsvp.guestCount} guests)` : '';
+      const guestNamesText = rsvp.guestNames && rsvp.guestNames.length > 0 ? 
+        `<p style="margin: 5px 0;"><strong>Additional Guests:</strong> ${rsvp.guestNames.join(', ')}</p>` : '';
       
       const html = `
         <div style="font-family: 'Arial', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #FAF9F6;">
@@ -35,13 +37,8 @@ class EmailService {
               <p style="margin: 5px 0;"><strong>Name:</strong> ${rsvp.firstName} ${rsvp.lastName}</p>
               <p style="margin: 5px 0;"><strong>Email:</strong> ${rsvp.email}</p>
               <p style="margin: 5px 0;"><strong>Status:</strong> <span style="color: ${rsvp.attendance === 'yes' ? '#A8B5A0' : '#E8B4B8'}; font-weight: bold;">${attendanceStatus}${guestCountText}</span></p>
+              ${guestNamesText}
             </div>
-            
-            ${rsvp.dietaryRestrictions && rsvp.dietaryRestrictions.length > 0 ? `
-              <div style="background: #F8E8E820; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
-                <p style="margin: 0;"><strong>Dietary Restrictions:</strong> ${rsvp.dietaryRestrictions.join(', ')}</p>
-              </div>
-            ` : ''}
             
             ${rsvp.message ? `
               <div style="background: #F5F5F5; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
@@ -74,6 +71,9 @@ class EmailService {
         ? 'RSVP Confirmed - We can\'t wait to celebrate with you!'
         : 'RSVP Received - Thank you for letting us know';
 
+      const guestNamesSection = rsvp.guestNames && rsvp.guestNames.length > 0 ? 
+        `<p style="margin: 15px 0 0 0; color: #A8B5A0;"><strong>Additional guests:</strong> ${rsvp.guestNames.join(', ')}</p>` : '';
+
       const html = `
         <div style="font-family: 'Arial', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #FAF9F6;">
           <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
@@ -95,6 +95,7 @@ class EmailService {
                   <strong>Venue:</strong> Rosewood Manor, Napa Valley
                 </p>
                 ${rsvp.guestCount && rsvp.guestCount > 1 ? `<p style="margin: 15px 0 0 0; color: #A8B5A0;"><strong>Party size:</strong> ${rsvp.guestCount} guests</p>` : ''}
+                ${guestNamesSection}
               ` : `
                 <p style="font-size: 18px; color: #333; margin: 0;">We understand and will miss celebrating with you.</p>
                 <p style="color: #666; margin: 15px 0 0 0;">We hope to see you soon!</p>
