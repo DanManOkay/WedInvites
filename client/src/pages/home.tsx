@@ -256,7 +256,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 mb-16">
-            <div className="bg-blush/30 rounded-2xl p-8 text-center">
+            <div className="bg-beige/40 rounded-2xl p-8 text-center">
               <div className="w-16 h-16 bg-sage rounded-full mx-auto mb-6 flex items-center justify-center">
                 <Church className="text-white w-8 h-8" />
               </div>
@@ -267,7 +267,7 @@ export default function Home() {
             </div>
 
             <div className="bg-sage/20 rounded-2xl p-8 text-center">
-              <div className="w-16 h-16 bg-rose-gold rounded-full mx-auto mb-6 flex items-center justify-center">
+              <div className="w-16 h-16 bg-beige rounded-full mx-auto mb-6 flex items-center justify-center">
                 <Utensils className="text-white w-8 h-8" />
               </div>
               <h3 className="font-playfair text-2xl font-semibold mb-4 text-gray-800">Reception</h3>
@@ -312,7 +312,7 @@ export default function Home() {
       </section>
 
       {/* RSVP Section */}
-      <section id="rsvp" className="py-20 bg-soft-gray">
+      <section id="rsvp" className="py-20 bg-light-gray">
         <div className="max-w-4xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-playfair text-5xl font-bold text-gray-800 mb-4">RSVP</h2>
