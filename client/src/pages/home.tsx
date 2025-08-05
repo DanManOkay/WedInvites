@@ -333,23 +333,35 @@ export default function Home() {
                           className="grid grid-cols-2 gap-4"
                         >
                           <div className="flex items-center space-x-2">
-                            <RadioGroupItem value="yes" id="yes" className="sr-only peer" />
+                            <RadioGroupItem value="yes" id="yes" className="sr-only" />
                             <label 
                               htmlFor="yes" 
-                              className="w-full p-4 text-center border-2 border-gray-200 rounded-xl peer-checked:border-sage peer-checked:bg-sage/20 peer-checked:shadow-lg peer-checked:ring-2 peer-checked:ring-sage/30 transition-all cursor-pointer hover:border-sage/50"
+                              className={`w-full p-4 text-center border-2 rounded-xl transition-all cursor-pointer ${
+                                field.value === 'yes' 
+                                  ? 'border-sage bg-sage/20 shadow-lg ring-2 ring-sage/30' 
+                                  : 'border-gray-200 hover:border-sage/50'
+                              }`}
                             >
-                              <Heart className="w-8 h-8 text-sage mb-2 mx-auto peer-checked:text-sage" />
-                              <p className="font-semibold peer-checked:font-bold peer-checked:text-sage">Joyfully Accept</p>
+                              <Heart className="w-8 h-8 text-sage mb-2 mx-auto" />
+                              <p className={`${field.value === 'yes' ? 'font-bold text-sage' : 'font-semibold'}`}>
+                                Joyfully Accept
+                              </p>
                             </label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <RadioGroupItem value="no" id="no" className="sr-only peer" />
+                            <RadioGroupItem value="no" id="no" className="sr-only" />
                             <label 
                               htmlFor="no" 
-                              className="w-full p-4 text-center border-2 border-gray-200 rounded-xl peer-checked:border-rose-gold peer-checked:bg-rose-gold/20 peer-checked:shadow-lg peer-checked:ring-2 peer-checked:ring-rose-gold/30 transition-all cursor-pointer hover:border-rose-gold/50"
+                              className={`w-full p-4 text-center border-2 rounded-xl transition-all cursor-pointer ${
+                                field.value === 'no' 
+                                  ? 'border-rose-gold bg-rose-gold/20 shadow-lg ring-2 ring-rose-gold/30' 
+                                  : 'border-gray-200 hover:border-rose-gold/50'
+                              }`}
                             >
-                              <HeartCrack className="w-8 h-8 text-rose-gold mb-2 mx-auto peer-checked:text-rose-gold" />
-                              <p className="font-semibold peer-checked:font-bold peer-checked:text-rose-gold">Regretfully Decline</p>
+                              <HeartCrack className="w-8 h-8 text-rose-gold mb-2 mx-auto" />
+                              <p className={`${field.value === 'no' ? 'font-bold text-rose-gold' : 'font-semibold'}`}>
+                                Regretfully Decline
+                              </p>
                             </label>
                           </div>
                         </RadioGroup>
