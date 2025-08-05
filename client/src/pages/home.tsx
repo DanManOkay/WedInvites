@@ -14,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Calendar, Clock, MapPin, Heart, HeartCrack, Church, Utensils, Instagram, Facebook, Mail, Menu, X } from "lucide-react";
 import couplePhoto from "@assets/DSC06483_1754420233526.jpg";
+import dressCodePhoto from "@assets/DSC06496_1754423222912.jpg";
 
 export default function Home() {
   const [showGuestCount, setShowGuestCount] = useState(false);
@@ -195,7 +196,7 @@ export default function Home() {
               </div>
             </div>
             <p className="text-white/90 mt-4 text-sm">
-              Oktober 26th, 2025 • 11:00 AM
+              26 Oktober, 2025 • 11:00 AM
             </p>
           </div>
         </div>
@@ -274,27 +275,27 @@ export default function Home() {
                 <Church className="text-white w-8 h-8" />
               </div>
               <h3 className="font-playfair text-2xl font-semibold mb-4 text-gray-800">Seremonie</h3>
-              <p className="text-gray-600 mb-2">4:00 PM - 5:00 PM</p>
-              <p className="text-gray-600 mb-4">Rosewood Manor Gardens</p>
-              <p className="text-sm text-gray-500">1234 Vineyard Lane, Napa Valley, CA 94559</p>
+              <p className="text-gray-600 mb-2">10:30 AM - 11:50 AM</p>
+              <p className="text-gray-600 mb-4">Bell & Blossom</p>
+              <p className="text-sm text-gray-500">Bell & Blossom, 721 Klippan St, Montana, Pretoria</p>
             </div>
 
             <div className="bg-sage/20 rounded-2xl p-8 text-center">
               <div className="w-16 h-16 bg-beige rounded-full mx-auto mb-6 flex items-center justify-center">
                 <Utensils className="text-white w-8 h-8" />
               </div>
-              <h3 className="font-playfair text-2xl font-semibold mb-4 text-gray-800">Reception</h3>
-              <p className="text-gray-600 mb-2">6:00 PM - 11:00 PM</p>
-              <p className="text-gray-600 mb-4">Rosewood Manor Ballroom</p>
-              <p className="text-sm text-gray-500">Dinner, Dancing & Celebration</p>
+              <h3 className="font-playfair text-2xl font-semibold mb-4 text-gray-800">Canapés en Onthaal</h3>
+              <p className="text-gray-600 mb-2">12:00 AM - 16:30 PM</p>
+              <p className="text-gray-600 mb-4">Bell & Blossom</p>
+              <p className="text-sm text-gray-500">Bell & Blossom, 721 Klippan St, Montana, Pretoria</p>
             </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
               <img 
-                src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Wedding flower arrangements" 
+                src={dressCodePhoto} 
+                alt="Cherise and Gerhard showing engagement ring" 
                 className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg" 
               />
               <h4 className="font-playfair text-xl font-semibold mb-2">Dress Code</h4>
