@@ -73,7 +73,7 @@ export default function Home() {
 
   // Countdown timer effect
   useEffect(() => {
-    const weddingDate = new Date('2025-10-26T16:00:00').getTime(); // October 26, 2025 at 4:00 PM
+    const weddingDate = new Date('2025-10-26T11:00:00').getTime(); // October 26, 2025 at 4:00 PM
     
     const timer = setInterval(() => {
       const now = new Date().getTime();
@@ -174,28 +174,28 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center">
             <h3 className="font-playfair text-2xl font-semibold text-white mb-4">
-              Countdown to Our Special Day
+              Countdown tot ons spesiale dag
             </h3>
             <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
               <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
                 <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.days}</div>
-                <div className="text-sm text-gray-600 font-medium">Days</div>
+                <div className="text-sm text-gray-600 font-medium">Dae</div>
               </div>
               <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
                 <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.hours}</div>
-                <div className="text-sm text-gray-600 font-medium">Hours</div>
+                <div className="text-sm text-gray-600 font-medium">Ure</div>
               </div>
               <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
                 <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.minutes}</div>
-                <div className="text-sm text-gray-600 font-medium">Minutes</div>
+                <div className="text-sm text-gray-600 font-medium">Min</div>
               </div>
               <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
                 <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.seconds}</div>
-                <div className="text-sm text-gray-600 font-medium">Seconds</div>
+                <div className="text-sm text-gray-600 font-medium">Sek</div>
               </div>
             </div>
             <p className="text-white/90 mt-4 text-sm">
-              October 26th, 2025 • 4:00 PM
+              Oktober 26th, 2025 • 11:00 AM
             </p>
           </div>
         </div>
@@ -231,27 +231,27 @@ export default function Home() {
             </h1>
             <div className="w-24 h-px bg-gold mx-auto mb-6"></div>
             <p className="font-inter text-lg sm:text-xl md:text-2xl text-gray-700 mb-8">
-              Together with their families, request the pleasure of your company
+              U word hartlik uitgenooi om te deel te wees van ons spesiale dag
             </p>
             <div className="space-y-3 text-gray-600 mb-8">
               <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
                 <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
-                <span>Sunday, October 26th, 2025</span>
+                <span>Sondag 26 Oktober 2025</span>
               </div>
               <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
                 <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
-                <span>4:00 PM</span>
+                <span>10:30 AM</span>
               </div>
               <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
-                <span>Rosewood Manor, Napa Valley</span>
+                <span>Bell & Blossom, 721 Klippan St, Montana, Pretoria</span>
               </div>
             </div>
             <Button 
               onClick={() => scrollToSection('rsvp')}
               className="bg-sage text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-sage/90 transition-all transform hover:scale-105 shadow-lg"
             >
-              RSVP Now
+              RSVP Nou
             </Button>
           </div>
         </div>
@@ -261,10 +261,10 @@ export default function Home() {
       <section id="details" className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16 animate-slide-up">
-            <h2 className="font-playfair text-5xl font-bold text-gray-800 mb-4">Wedding Details</h2>
+            <h2 className="font-playfair text-5xl font-bold text-gray-800 mb-4">Belangrike inligting</h2>
             <div className="w-24 h-px bg-gold mx-auto mb-6"></div>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Join us for a day filled with love, laughter, and unforgettable memories as we begin our journey together.
+              Kom vier saam met ons ’n dag gevul met liefde, lag, en onvergeetlike herinneringe.
             </p>
           </div>
 
@@ -273,7 +273,7 @@ export default function Home() {
               <div className="w-16 h-16 bg-sage rounded-full mx-auto mb-6 flex items-center justify-center">
                 <Church className="text-white w-8 h-8" />
               </div>
-              <h3 className="font-playfair text-2xl font-semibold mb-4 text-gray-800">Ceremony</h3>
+              <h3 className="font-playfair text-2xl font-semibold mb-4 text-gray-800">Seremonie</h3>
               <p className="text-gray-600 mb-2">4:00 PM - 5:00 PM</p>
               <p className="text-gray-600 mb-4">Rosewood Manor Gardens</p>
               <p className="text-sm text-gray-500">1234 Vineyard Lane, Napa Valley, CA 94559</p>
