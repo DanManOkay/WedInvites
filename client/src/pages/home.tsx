@@ -112,7 +112,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+      <nav className="fixed top-0 w-full bg-beige/90 backdrop-blur-sm z-50 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
             <div className="font-playfair text-2xl font-semibold text-gray-800">C&G</div>
