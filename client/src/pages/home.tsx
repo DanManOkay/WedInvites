@@ -13,6 +13,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { Calendar, Clock, MapPin, Heart, HeartCrack, Church, Utensils, Instagram, Facebook, Mail, Menu, X } from "lucide-react";
+import couplePhoto from "@assets/DSC06483_1754420233526.jpg";
 
 export default function Home() {
   const [showGuestCount, setShowGuestCount] = useState(false);
@@ -200,18 +201,14 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Couple Photo */}
       <div className="py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4">
           <div className="text-center">
             <img 
-              src="/attached_assets/DSC06483_1754420233526.jpg" 
+              src={couplePhoto} 
               alt="Cherise and Gerhard with their adorable dogs"
               className="w-full max-w-2xl mx-auto rounded-lg shadow-lg"
             />
-            <p className="font-playfair text-lg text-gray-600 mt-6 italic">
-              Cherise & Gerhard (and their furry family!)
-            </p>
           </div>
         </div>
       </div>
