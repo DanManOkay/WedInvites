@@ -18,6 +18,7 @@ import dressCodePhoto from "@assets/DSC06496_1754423222912.jpg";
 import accommodationPhoto from "@assets/DSC06499_1754423483922.jpg";
 import familyPhoto from "@assets/DSC06374_1754423723235.jpg";
 import coupleHugPhoto from "@assets/DSC07072_1754423754367.jpg";
+import footerPhoto from "@assets/DSC06761_1754424761043.jpg";
 
 export default function Home() {
   const [showGuestCount, setShowGuestCount] = useState(false);
@@ -330,7 +331,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="font-playfair text-5xl font-bold text-gray-800 mb-4">RSVP</h2>
             <div className="w-24 h-px bg-gold mx-auto mb-6"></div>
-            <p className="text-lg text-gray-600">Please respond by April 15th, 2024</p>
+            <p className="text-lg text-gray-600">Bevestig asb teen 31 Augustus, 2025</p>
           </div>
 
           <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12">
@@ -342,7 +343,7 @@ export default function Home() {
                     name="firstName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-lg font-semibold text-gray-800">First Name</FormLabel>
+                        <FormLabel className="text-lg font-semibold text-gray-800">Naam</FormLabel>
                         <FormControl>
                           <Input 
                             {...field} 
@@ -358,7 +359,7 @@ export default function Home() {
                     name="lastName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-lg font-semibold text-gray-800">Last Name</FormLabel>
+                        <FormLabel className="text-lg font-semibold text-gray-800">Van</FormLabel>
                         <FormControl>
                           <Input 
                             {...field} 
@@ -376,7 +377,7 @@ export default function Home() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-lg font-semibold text-gray-800">Email Address</FormLabel>
+                      <FormLabel className="text-lg font-semibold text-gray-800">Epos adres</FormLabel>
                       <FormControl>
                         <Input 
                           type="email"
@@ -394,7 +395,7 @@ export default function Home() {
                   name="attendance"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-lg font-semibold text-gray-800">Will you be attending?</FormLabel>
+                      <FormLabel className="text-lg font-semibold text-gray-800">Sien ons julle daar?</FormLabel>
                       <FormControl>
                         <RadioGroup
                           onValueChange={field.onChange}
@@ -413,7 +414,7 @@ export default function Home() {
                             >
                               <Heart className="w-8 h-8 text-sage mb-2 mx-auto" />
                               <p className={`${field.value === 'yes' ? 'font-bold text-sage' : 'font-semibold'}`}>
-                                Joyfully Accept
+                                Ja!
                               </p>
                             </label>
                           </div>
@@ -429,7 +430,7 @@ export default function Home() {
                             >
                               <HeartCrack className="w-8 h-8 text-rose-gold mb-2 mx-auto" />
                               <p className={`${field.value === 'no' ? 'font-bold text-rose-gold' : 'font-semibold'}`}>
-                                Regretfully Decline
+                                Ongelukkig nie
                               </p>
                             </label>
                           </div>
@@ -446,7 +447,7 @@ export default function Home() {
                     name="guestCount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-lg font-semibold text-gray-800">Number of guests</FormLabel>
+                        <FormLabel className="text-lg font-semibold text-gray-800">Aantal gaste</FormLabel>
                         <FormControl>
                           <RadioGroup
                             onValueChange={(value) => field.onChange(parseInt(value))}
@@ -479,7 +480,7 @@ export default function Home() {
                 {/* Guest Names Input */}
                 {showGuestCount && guestCount && guestCount > 1 && (
                   <div className="space-y-4">
-                    <FormLabel className="text-lg font-semibold text-gray-800">Names of additional guests</FormLabel>
+                    <FormLabel className="text-lg font-semibold text-gray-800">Name van addisionele gaste</FormLabel>
                     {Array.from({ length: guestCount - 1 }, (_, index) => (
                       <FormField
                         key={index}
@@ -490,7 +491,7 @@ export default function Home() {
                             <FormControl>
                               <Input
                                 {...field}
-                                placeholder={`Guest ${index + 2} name`}
+                                placeholder={`Gas ${index + 2} naam`}
                                 className="px-4 py-4 border-2 border-gray-200 rounded-xl focus:border-sage transition-colors h-auto"
                               />
                             </FormControl>
@@ -507,10 +508,10 @@ export default function Home() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-lg font-semibold text-gray-800">Special Message (Optional)</FormLabel>
+                      <FormLabel className="text-lg font-semibold text-gray-800">Spesiale Boodskap (Opsioneel)</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="Share any special notes or messages with us..."
+                          placeholder="Deel enige spesiale boodskap met ons..."
                           value={field.value || ""}
                           onChange={field.onChange}
                           rows={4}
@@ -533,7 +534,7 @@ export default function Home() {
                       Sending...
                     </>
                   ) : (
-                    "Send RSVP"
+                    "Stuur RSVP"
                   )}
                 </Button>
               </form>
@@ -543,31 +544,20 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-800 text-white py-12">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <div className="mb-8">
-            <img 
-              src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
-              alt="Elegant wedding decoration" 
-              className="w-32 h-32 rounded-full mx-auto mb-6 object-cover shadow-lg" 
-            />
-            <h3 className="font-playfair text-3xl font-bold mb-2">Cherise & Gerhard</h3>
-            <p className="text-gray-300">October 26th, 2025</p>
+      <footer className="py-12">
+        <div className="max-w-6xl mx-auto px-4">
+          <img 
+            src={footerPhoto} 
+            alt="Engagement ring detail in field" 
+            className="w-full rounded-2xl shadow-lg" 
+          />
+          <div className="text-center mt-8">
+            <h3 className="font-playfair text-3xl font-bold mb-2 text-gray-800">Cherise & Gerhard</h3>
+            <p className="text-gray-600">October 26th, 2025</p>
+            <p className="text-gray-500 text-sm mt-4">
+              Made with <Heart className="w-4 h-4 text-rose-gold inline mx-1" /> for our special day
+            </p>
           </div>
-          <div className="flex justify-center space-x-6 mb-8">
-            <a href="#" className="text-gray-300 hover:text-white transition-colors">
-              <Instagram className="w-6 h-6" />
-            </a>
-            <a href="#" className="text-gray-300 hover:text-white transition-colors">
-              <Facebook className="w-6 h-6" />
-            </a>
-            <a href="mailto:rsvp@sarahandmichael.com" className="text-gray-300 hover:text-white transition-colors">
-              <Mail className="w-6 h-6" />
-            </a>
-          </div>
-          <p className="text-gray-400 text-sm">
-            Made with <Heart className="w-4 h-4 text-rose-gold inline mx-1" /> for our special day
-          </p>
         </div>
       </footer>
 
