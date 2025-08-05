@@ -12,11 +12,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { Calendar, Clock, MapPin, Heart, HeartCrack, Church, Utensils, Instagram, Facebook, Mail } from "lucide-react";
+import { Calendar, Clock, MapPin, Heart, HeartCrack, Church, Utensils, Instagram, Facebook, Mail, Menu, X } from "lucide-react";
 
 export default function Home() {
   const [showGuestCount, setShowGuestCount] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<InsertRsvp>({
@@ -76,22 +77,64 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-cream">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-sm z-50 shadow-sm">
+      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
             <div className="font-playfair text-2xl font-semibold text-gray-800">S&M</div>
+            
+            {/* Desktop Menu */}
             <div className="hidden md:flex space-x-8">
               <button onClick={() => scrollToSection('home')} className="text-gray-600 hover:text-sage transition-colors">Home</button>
               <button onClick={() => scrollToSection('details')} className="text-gray-600 hover:text-sage transition-colors">Details</button>
               <button onClick={() => scrollToSection('rsvp')} className="text-gray-600 hover:text-sage transition-colors">RSVP</button>
               <a href="/admin" className="text-gray-600 hover:text-sage transition-colors">Admin</a>
             </div>
+
+            {/* Mobile Menu Button */}
+            <button 
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-gray-600 hover:text-sage transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
+
+          {/* Mobile Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden mt-4 pb-4 border-t border-gray-200">
+              <div className="flex flex-col space-y-4 mt-4">
+                <button 
+                  onClick={() => { scrollToSection('home'); setMobileMenuOpen(false); }} 
+                  className="text-left text-gray-600 hover:text-sage transition-colors"
+                >
+                  Home
+                </button>
+                <button 
+                  onClick={() => { scrollToSection('details'); setMobileMenuOpen(false); }} 
+                  className="text-left text-gray-600 hover:text-sage transition-colors"
+                >
+                  Details
+                </button>
+                <button 
+                  onClick={() => { scrollToSection('rsvp'); setMobileMenuOpen(false); }} 
+                  className="text-left text-gray-600 hover:text-sage transition-colors"
+                >
+                  RSVP
+                </button>
+                <a 
+                  href="/admin" 
+                  className="text-left text-gray-600 hover:text-sage transition-colors border-t border-gray-200 pt-4"
+                >
+                  Admin Dashboard
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="min-h-screen relative flex items-center justify-center overflow-hidden">
+      <section id="home" className="min-h-screen relative flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
@@ -102,27 +145,27 @@ export default function Home() {
         </div>
         
         <div className="relative z-10 text-center text-white px-4 animate-fade-in">
-          <div className="glass-effect rounded-3xl p-12 max-w-2xl mx-auto">
-            <h1 className="font-playfair text-6xl md:text-7xl font-bold mb-6 text-gray-800 animate-float">
+          <div className="glass-effect rounded-3xl p-8 md:p-12 max-w-2xl mx-auto">
+            <h1 className="font-playfair text-4xl sm:text-6xl md:text-7xl font-bold mb-6 text-gray-800 animate-float">
               Sarah & Michael
             </h1>
             <div className="w-24 h-px bg-gold mx-auto mb-6"></div>
-            <p className="font-inter text-xl md:text-2xl text-gray-700 mb-8">
+            <p className="font-inter text-lg sm:text-xl md:text-2xl text-gray-700 mb-8">
               Together with their families, request the pleasure of your company
             </p>
-            <div className="space-y-2 text-gray-600 mb-8">
-              <p className="text-lg flex items-center justify-center gap-2">
-                <Calendar className="w-5 h-5 text-sage" />
-                Saturday, June 15th, 2024
-              </p>
-              <p className="text-lg flex items-center justify-center gap-2">
-                <Clock className="w-5 h-5 text-sage" />
-                4:00 PM
-              </p>
-              <p className="text-lg flex items-center justify-center gap-2">
-                <MapPin className="w-5 h-5 text-sage" />
-                Rosewood Manor, Napa Valley
-              </p>
+            <div className="space-y-3 text-gray-600 mb-8">
+              <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
+                <span>Saturday, June 15th, 2024</span>
+              </div>
+              <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
+                <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
+                <span>4:00 PM</span>
+              </div>
+              <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
+                <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
+                <span>Rosewood Manor, Napa Valley</span>
+              </div>
             </div>
             <Button 
               onClick={() => scrollToSection('rsvp')}
