@@ -44,7 +44,6 @@ export default function Admin() {
     total: number;
     accepted: number;
     declined: number;
-    pending: number;
   }>({
     queryKey: ["/api/rsvp-stats"],
   });
@@ -134,12 +133,12 @@ export default function Admin() {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Total Guests</p>
+                  <p className="text-sm font-medium text-gray-600">Total RSVPs</p>
                   <p className="text-2xl font-bold text-gray-900">{stats?.total || 0}</p>
                 </div>
                 <Users className="w-8 h-8 text-blue-500" />
@@ -167,18 +166,6 @@ export default function Admin() {
                   <p className="text-2xl font-bold text-red-600">{stats?.declined || 0}</p>
                 </div>
                 <XCircle className="w-8 h-8 text-red-500" />
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-gray-600">Pending</p>
-                  <p className="text-2xl font-bold text-yellow-600">{stats?.pending || 0}</p>
-                </div>
-                <AlertCircle className="w-8 h-8 text-yellow-500" />
               </div>
             </CardContent>
           </Card>
@@ -357,45 +344,7 @@ export default function Admin() {
           </TabsContent>
         </Tabs>
 
-        {/* Email Settings */}
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Mail className="w-5 h-5" />
-              Email Notification Settings
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <label className="font-medium text-gray-700">Admin Notifications</label>
-                  <Badge variant="secondary">Enabled</Badge>
-                </div>
-                <div className="flex items-center justify-between">
-                  <label className="font-medium text-gray-700">Guest Confirmations</label>
-                  <Badge variant="secondary">Enabled</Badge>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Admin Email Address
-                  </label>
-                  <Input 
-                    type="email" 
-                    value="admin@wedding.com" 
-                    readOnly
-                    className="bg-gray-50"
-                  />
-                  <p className="text-xs text-gray-500 mt-1">
-                    Email notifications are sent automatically when RSVPs are received
-                  </p>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+
       </div>
     </div>
   );

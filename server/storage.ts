@@ -15,7 +15,6 @@ export interface IStorage {
     total: number;
     accepted: number;
     declined: number;
-    pending: number;
   }>;
 }
 
@@ -104,27 +103,22 @@ export class MemStorage implements IStorage {
   async clearAllData(): Promise<void> {
     this.guests.clear();
     this.rsvps.clear();
-    // Reinitialize sample data
-    this.initializeSampleData();
+    // Don't reinitialize sample data - clear everything
   }
 
   async getRsvpStats(): Promise<{
     total: number;
     accepted: number;
     declined: number;
-    pending: number;
   }> {
     const rsvps = await this.getRsvps();
     const accepted = rsvps.filter(r => r.attendance === "yes").length;
     const declined = rsvps.filter(r => r.attendance === "no").length;
-    const totalGuests = this.guests.size;
-    const pending = totalGuests - rsvps.length;
 
     return {
-      total: totalGuests,
+      total: rsvps.length,
       accepted,
-      declined,
-      pending: Math.max(0, pending)
+      declined
     };
   }
 }
