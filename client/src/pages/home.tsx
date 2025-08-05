@@ -305,19 +305,19 @@ export default function Home() {
               <p className="text-gray-600">Semi-formeel (geen denims)</p>
             </div>
 
-            <div className="text-center">
+            <div>
               <img 
                 src={familyPhoto} 
                 alt="Cherise and Gerhard with their dogs in yellow sweaters" 
-                className="w-full h-80 object-contain rounded-2xl mb-4 shadow-lg bg-white" 
+                className="w-full rounded-2xl" 
               />
             </div>
 
-            <div className="text-center">
+            <div>
               <img 
                 src={coupleHugPhoto} 
                 alt="Cherise and Gerhard embracing outdoors" 
-                className="w-full h-80 object-contain rounded-2xl mb-4 shadow-lg bg-white" 
+                className="w-full rounded-2xl" 
               />
             </div>
           </div>
