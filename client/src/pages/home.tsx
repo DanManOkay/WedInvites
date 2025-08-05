@@ -309,7 +309,7 @@ export default function Home() {
               <img 
                 src={familyPhoto} 
                 alt="Cherise and Gerhard with their dogs in yellow sweaters" 
-                className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg" 
+                className="w-full h-80 object-contain rounded-2xl mb-4 shadow-lg bg-white" 
               />
             </div>
 
@@ -317,7 +317,7 @@ export default function Home() {
               <img 
                 src={coupleHugPhoto} 
                 alt="Cherise and Gerhard embracing outdoors" 
-                className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg" 
+                className="w-full h-80 object-contain rounded-2xl mb-4 shadow-lg bg-white" 
               />
             </div>
           </div>
