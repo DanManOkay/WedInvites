@@ -18,6 +18,7 @@ export default function Home() {
   const [showGuestCount, setShowGuestCount] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const { toast } = useToast();
 
   const form = useForm<InsertRsvp>({
@@ -68,6 +69,29 @@ export default function Home() {
       form.setValue("guestNames", []);
     }
   }, [guestCount, form]);
+
+  // Countdown timer effect
+  useEffect(() => {
+    const weddingDate = new Date('2025-10-26T16:00:00').getTime(); // October 26, 2025 at 4:00 PM
+    
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+      
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        setTimeLeft({ days, hours, minutes, seconds });
+      } else {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -144,6 +168,38 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* Countdown Timer */}
+      <div className="bg-sage/10 py-6 border-b border-sage/20 mt-20">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center">
+            <h3 className="font-playfair text-2xl font-semibold text-gray-800 mb-4">
+              Countdown to Our Special Day
+            </h3>
+            <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
+              <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
+                <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.days}</div>
+                <div className="text-sm text-gray-600 font-medium">Days</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
+                <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.hours}</div>
+                <div className="text-sm text-gray-600 font-medium">Hours</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
+                <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.minutes}</div>
+                <div className="text-sm text-gray-600 font-medium">Minutes</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 shadow-sm border border-sage/20">
+                <div className="text-2xl md:text-3xl font-bold text-sage">{timeLeft.seconds}</div>
+                <div className="text-sm text-gray-600 font-medium">Seconds</div>
+              </div>
+            </div>
+            <p className="text-gray-600 mt-4 text-sm">
+              October 26th, 2025 • 4:00 PM
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Hero Section */}
       <section id="home" className="min-h-screen relative flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
@@ -167,7 +223,7 @@ export default function Home() {
             <div className="space-y-3 text-gray-600 mb-8">
               <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
                 <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
-                <span>Saturday, June 15th, 2024</span>
+                <span>Sunday, October 26th, 2025</span>
               </div>
               <div className="flex items-center justify-center gap-3 text-sm sm:text-lg">
                 <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-sage flex-shrink-0" />
@@ -483,7 +539,7 @@ export default function Home() {
               className="w-32 h-32 rounded-full mx-auto mb-6 object-cover shadow-lg" 
             />
             <h3 className="font-playfair text-3xl font-bold mb-2">Cherise & Gerhard</h3>
-            <p className="text-gray-300">June 15th, 2024</p>
+            <p className="text-gray-300">October 26th, 2025</p>
           </div>
           <div className="flex justify-center space-x-6 mb-8">
             <a href="#" className="text-gray-300 hover:text-white transition-colors">

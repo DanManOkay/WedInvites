@@ -90,7 +90,7 @@ class EmailService {
               ${rsvp.attendance === 'yes' ? `
                 <p style="font-size: 18px; color: #333; margin: 0 0 15px 0;">We're thrilled you'll be joining us!</p>
                 <p style="color: #666; margin: 0;">
-                  <strong>Date:</strong> Saturday, June 15th, 2024<br>
+                  <strong>Date:</strong> Sunday, October 26th, 2025<br>
                   <strong>Time:</strong> 4:00 PM<br>
                   <strong>Venue:</strong> Rosewood Manor, Napa Valley
                 </p>
