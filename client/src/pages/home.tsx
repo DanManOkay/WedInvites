@@ -200,6 +200,22 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Couple Photo */}
+      <div className="py-12 bg-white">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="text-center">
+            <img 
+              src="/attached_assets/DSC06483_1754420233526.jpg" 
+              alt="Cherise and Gerhard with their adorable dogs"
+              className="w-full max-w-2xl mx-auto rounded-lg shadow-lg"
+            />
+            <p className="font-playfair text-lg text-gray-600 mt-6 italic">
+              Cherise & Gerhard (and their furry family!)
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Hero Section */}
       <section id="home" className="min-h-screen relative flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 z-0">
