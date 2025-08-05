@@ -80,7 +80,7 @@ export default function Home() {
       <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 py-4">
           <div className="flex justify-between items-center">
-            <div className="font-playfair text-2xl font-semibold text-gray-800">S&M</div>
+            <div className="font-playfair text-2xl font-semibold text-gray-800">C&G</div>
             
             {/* Desktop Menu */}
             <div className="hidden md:flex space-x-8">
@@ -386,65 +386,6 @@ export default function Home() {
 
                 <FormField
                   control={form.control}
-                  name="dietaryRestrictions"
-                  render={() => (
-                    <FormItem>
-                      <FormLabel className="text-lg font-semibold text-gray-800">Dietary Restrictions</FormLabel>
-                      <FormControl>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                          {["vegetarian", "vegan", "gluten-free", "none"].map((option) => (
-                            <FormField
-                              key={option}
-                              control={form.control}
-                              name="dietaryRestrictions"
-                              render={({ field }) => {
-                                return (
-                                  <FormItem
-                                    key={option}
-                                    className="flex flex-row items-start space-x-3 space-y-0"
-                                  >
-                                    <FormControl>
-                                      <Checkbox
-                                        checked={field.value?.includes(option)}
-                                        onCheckedChange={(checked) => {
-                                          const currentValue = field.value || [];
-                                          if (option === "none") {
-                                            if (checked) {
-                                              field.onChange(["none"]);
-                                            } else {
-                                              field.onChange([]);
-                                            }
-                                          } else {
-                                            if (checked) {
-                                              const filteredValue = currentValue.filter(v => v !== "none");
-                                              field.onChange([...filteredValue, option]);
-                                            } else {
-                                              field.onChange(currentValue.filter(v => v !== option));
-                                            }
-                                          }
-                                        }}
-                                        className="sr-only peer"
-                                      />
-                                    </FormControl>
-                                    <label className="w-full p-3 text-center border-2 border-gray-200 rounded-xl peer-checked:border-sage peer-checked:bg-sage/10 transition-all cursor-pointer hover:border-sage/50">
-                                      <p className="text-sm font-medium capitalize">
-                                        {option.replace('-', ' ')}
-                                      </p>
-                                    </label>
-                                  </FormItem>
-                                );
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
                   name="message"
                   render={({ field }) => (
                     <FormItem>
@@ -490,7 +431,7 @@ export default function Home() {
               alt="Elegant wedding decoration" 
               className="w-32 h-32 rounded-full mx-auto mb-6 object-cover shadow-lg" 
             />
-            <h3 className="font-playfair text-3xl font-bold mb-2">Sarah & Michael</h3>
+            <h3 className="font-playfair text-3xl font-bold mb-2">Cherise & Gerhard</h3>
             <p className="text-gray-300">June 15th, 2024</p>
           </div>
           <div className="flex justify-center space-x-6 mb-8">
