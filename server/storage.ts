@@ -25,26 +25,7 @@ export class MemStorage implements IStorage {
   constructor() {
     this.guests = new Map();
     this.rsvps = new Map();
-    
-    // Add some initial sample guests for demonstration
-    this.initializeSampleData();
-  }
-
-  private async initializeSampleData() {
-    const sampleGuests = [
-      "John & Jane Smith",
-      "Michael Johnson", 
-      "Sarah Williams",
-      "Emily Davis",
-      "Robert Chen",
-      "Lisa Anderson",
-      "David Brown",
-      "Jennifer Wilson"
-    ];
-
-    for (const name of sampleGuests) {
-      await this.createGuest({ name, isInvited: true });
-    }
+    // No initial sample data - only show guests added through the website
   }
 
   async getGuests(): Promise<Guest[]> {
