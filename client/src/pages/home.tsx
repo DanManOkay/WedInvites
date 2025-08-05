@@ -28,7 +28,7 @@ export default function Home() {
       email: "",
       attendance: undefined,
       guestCount: 1,
-      dietaryRestrictions: [],
+      guestNames: [],
       message: "",
     },
   });
@@ -53,10 +53,21 @@ export default function Home() {
   });
 
   const attendance = form.watch("attendance");
+  const guestCount = form.watch("guestCount");
 
   useEffect(() => {
     setShowGuestCount(attendance === "yes");
   }, [attendance]);
+
+  useEffect(() => {
+    if (guestCount && guestCount > 1) {
+      const currentNames = form.getValues("guestNames") || [];
+      const newNamesArray = Array(guestCount - 1).fill("").map((_, i) => currentNames[i] || "");
+      form.setValue("guestNames", newNamesArray);
+    } else {
+      form.setValue("guestNames", []);
+    }
+  }, [guestCount, form]);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -384,6 +395,32 @@ export default function Home() {
                   />
                 )}
 
+                {/* Guest Names Input */}
+                {showGuestCount && guestCount && guestCount > 1 && (
+                  <div className="space-y-4">
+                    <FormLabel className="text-lg font-semibold text-gray-800">Names of additional guests</FormLabel>
+                    {Array.from({ length: guestCount - 1 }, (_, index) => (
+                      <FormField
+                        key={index}
+                        control={form.control}
+                        name={`guestNames.${index}` as any}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                placeholder={`Guest ${index + 2} name`}
+                                className="px-4 py-4 border-2 border-gray-200 rounded-xl focus:border-sage transition-colors h-auto"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    ))}
+                  </div>
+                )}
+
                 <FormField
                   control={form.control}
                   name="message"
@@ -392,7 +429,9 @@ export default function Home() {
                       <FormLabel className="text-lg font-semibold text-gray-800">Special Message (Optional)</FormLabel>
                       <FormControl>
                         <Textarea 
-                          {...field} 
+                          placeholder="Share any special notes or messages with us..."
+                          value={field.value || ""}
+                          onChange={field.onChange}
                           rows={4}
                           className="px-4 py-4 border-2 border-gray-200 rounded-xl focus:border-sage transition-colors resize-none" 
                         />

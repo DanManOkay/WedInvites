@@ -6,6 +6,7 @@ export interface IStorage {
   getGuests(): Promise<Guest[]>;
   createGuest(guest: InsertGuest): Promise<Guest>;
   createGuestsFromList(names: string[]): Promise<Guest[]>;
+  clearAllData(): Promise<void>;
   
   // RSVP management
   getRsvps(): Promise<Rsvp[]>;
@@ -92,12 +93,19 @@ export class MemStorage implements IStorage {
       ...insertRsvp, 
       id,
       guestCount: insertRsvp.guestCount || null,
-      dietaryRestrictions: insertRsvp.dietaryRestrictions || null,
+      guestNames: insertRsvp.guestNames || null,
       message: insertRsvp.message || null,
       createdAt: new Date()
     };
     this.rsvps.set(id, rsvp);
     return rsvp;
+  }
+
+  async clearAllData(): Promise<void> {
+    this.guests.clear();
+    this.rsvps.clear();
+    // Reinitialize sample data
+    this.initializeSampleData();
   }
 
   async getRsvpStats(): Promise<{

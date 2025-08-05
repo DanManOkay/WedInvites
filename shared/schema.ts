@@ -18,7 +18,7 @@ export const rsvps = pgTable("rsvps", {
   email: text("email").notNull(),
   attendance: text("attendance").notNull(), // "yes" or "no"
   guestCount: integer("guest_count"),
-  dietaryRestrictions: text("dietary_restrictions").array(),
+  guestNames: text("guest_names").array(),
   message: text("message"),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -37,7 +37,7 @@ export const insertRsvpSchema = createInsertSchema(rsvps).omit({
   email: z.string().email("Valid email is required"),
   attendance: z.enum(["yes", "no"], { required_error: "Please select attendance" }),
   guestCount: z.number().min(1).max(10).optional(),
-  dietaryRestrictions: z.array(z.string()).optional(),
+  guestNames: z.array(z.string()).optional(),
   message: z.string().optional(),
 });
 

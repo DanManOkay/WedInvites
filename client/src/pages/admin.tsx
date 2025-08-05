@@ -26,8 +26,7 @@ import {
 import type { Guest, Rsvp } from "@shared/schema";
 
 export default function Admin() {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [clearPassword, setClearPassword] = useState("");
   const { toast } = useToast();
 
   // Fetch guests
@@ -50,70 +49,40 @@ export default function Admin() {
     queryKey: ["/api/rsvp-stats"],
   });
 
-  // Upload guests mutation
-  const uploadGuestsMutation = useMutation({
-    mutationFn: async (names: string[]) => {
-      return apiRequest("POST", "/api/guests", { names });
+  // Clear guests mutation
+  const clearGuestsMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("DELETE", "/api/guests", {});
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/guests"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/rsvps"] });
       queryClient.invalidateQueries({ queryKey: ["/api/rsvp-stats"] });
       toast({
         title: "Success",
-        description: "Guest list uploaded successfully!",
+        description: "Guest list cleared successfully!",
       });
-      setSelectedFile(null);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
+      setClearPassword("");
     },
     onError: (error: any) => {
       toast({
         title: "Error",
-        description: error.message || "Failed to upload guest list",
+        description: error.message || "Failed to clear guest list",
         variant: "destructive",
       });
     },
   });
 
-  const handleFileUpload = () => {
-    if (!selectedFile) {
+  const handleClearGuests = () => {
+    if (clearPassword !== "Clear") {
       toast({
         title: "Error",
-        description: "Please select a file first",
+        description: "Please enter the correct password: Clear",
         variant: "destructive",
       });
       return;
     }
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const text = e.target?.result as string;
-        const names = text
-          .split(/\n|,/)
-          .map(name => name.trim())
-          .filter(name => name.length > 0);
-        
-        if (names.length === 0) {
-          toast({
-            title: "Error",
-            description: "No valid names found in file",
-            variant: "destructive",
-          });
-          return;
-        }
-
-        uploadGuestsMutation.mutate(names);
-      } catch (error) {
-        toast({
-          title: "Error",
-          description: "Failed to parse file",
-          variant: "destructive",
-        });
-      }
-    };
-    reader.readAsText(selectedFile);
+    clearGuestsMutation.mutate();
   };
 
   const getAttendanceStatus = (rsvp: Rsvp) => {
@@ -223,52 +192,49 @@ export default function Admin() {
 
           <TabsContent value="guest-management" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Upload Section */}
+              {/* Clear Guest List */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Upload className="w-5 h-5" />
-                    Upload Guest List
+                    <XCircle className="w-5 h-5" />
+                    Clear Guest List
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-                    <Input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".csv,.txt"
-                      onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-                      className="hidden"
-                      id="file-upload"
-                    />
-                    <label htmlFor="file-upload" className="cursor-pointer">
-                      <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-sm text-gray-600 mb-2">
-                        Click to upload or drag and drop
-                      </p>
-                      <p className="text-xs text-gray-500">CSV or TXT files only</p>
-                    </label>
+                  <div className="border-2 border-dashed border-red-300 rounded-lg p-6 text-center">
+                    <XCircle className="w-12 h-12 text-red-400 mx-auto mb-4" />
+                    <p className="text-sm text-gray-600 mb-2">
+                      This will permanently delete all guests and RSVPs
+                    </p>
+                    <p className="text-xs text-red-500">This action cannot be undone</p>
                   </div>
                   
-                  {selectedFile && (
-                    <div className="bg-gray-50 rounded-lg p-3">
-                      <p className="text-sm font-medium text-gray-700">Selected file:</p>
-                      <p className="text-sm text-gray-600">{selectedFile.name}</p>
-                    </div>
-                  )}
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-gray-700">
+                      Type "Clear" to confirm:
+                    </label>
+                    <Input
+                      type="password"
+                      value={clearPassword}
+                      onChange={(e) => setClearPassword(e.target.value)}
+                      placeholder="Password: Clear"
+                      className="w-full"
+                    />
+                  </div>
                   
                   <Button 
-                    onClick={handleFileUpload}
-                    disabled={!selectedFile || uploadGuestsMutation.isPending}
-                    className="w-full bg-sage hover:bg-sage/90"
+                    onClick={handleClearGuests}
+                    disabled={clearPassword !== "Clear" || clearGuestsMutation.isPending}
+                    variant="destructive"
+                    className="w-full"
                   >
-                    {uploadGuestsMutation.isPending ? (
+                    {clearGuestsMutation.isPending ? (
                       <>
                         <LoadingSpinner size="sm" className="mr-2" />
-                        Uploading...
+                        Clearing...
                       </>
                     ) : (
-                      "Upload Guest List"
+                      "Clear All Data"
                     )}
                   </Button>
                 </CardContent>
@@ -350,13 +316,13 @@ export default function Admin() {
                             </div>
                           </div>
                           
-                          {rsvp.dietaryRestrictions && rsvp.dietaryRestrictions.length > 0 && (
+                          {rsvp.guestNames && rsvp.guestNames.length > 0 && (
                             <div className="mb-2">
-                              <p className="text-xs font-medium text-gray-700 mb-1">Dietary Restrictions:</p>
+                              <p className="text-xs font-medium text-gray-700 mb-1">Additional Guests:</p>
                               <div className="flex flex-wrap gap-1">
-                                {rsvp.dietaryRestrictions.map((restriction, index) => (
+                                {rsvp.guestNames.map((name: string, index: number) => (
                                   <Badge key={index} variant="outline" className="text-xs">
-                                    {restriction}
+                                    {name}
                                   </Badge>
                                 ))}
                               </div>
