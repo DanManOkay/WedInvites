@@ -169,10 +169,10 @@ export default function Home() {
       </nav>
 
       {/* Countdown Timer */}
-      <div className="bg-sage/10 py-6 border-b border-sage/20 mt-20">
+      <div className="bg-sage py-6 border-b border-sage/20 mt-20">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center">
-            <h3 className="font-playfair text-2xl font-semibold text-gray-800 mb-4">
+            <h3 className="font-playfair text-2xl font-semibold text-white mb-4">
               Countdown to Our Special Day
             </h3>
             <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
@@ -193,7 +193,7 @@ export default function Home() {
                 <div className="text-sm text-gray-600 font-medium">Seconds</div>
               </div>
             </div>
-            <p className="text-gray-600 mt-4 text-sm">
+            <p className="text-white/90 mt-4 text-sm">
               October 26th, 2025 • 4:00 PM
             </p>
           </div>
