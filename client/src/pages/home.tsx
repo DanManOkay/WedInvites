@@ -553,7 +553,7 @@ export default function Home() {
           />
           <div className="text-center mt-8">
             <h3 className="font-playfair text-3xl font-bold mb-2 text-gray-800">Cherise & Gerhard</h3>
-            <p className="text-gray-600">October 26th, 2025</p>
+            <p className="text-gray-600">26 Oktober, 2025</p>
             <p className="text-gray-500 text-sm mt-4">
               Made with <Heart className="w-4 h-4 text-rose-gold inline mx-1" /> for our special day
             </p>
@@ -569,7 +569,7 @@ export default function Home() {
               <div className="w-16 h-16 bg-sage rounded-full mx-auto mb-6 flex items-center justify-center">
                 <Heart className="text-white w-8 h-8" />
               </div>
-              <h3 className="font-playfair text-2xl font-bold text-gray-800 mb-4">RSVP Received!</h3>
+              <h3 className="font-playfair text-2xl font-bold text-gray-800 mb-4">RSVP Ontvang!</h3>
               <p className="text-gray-600 mb-6">Thank you for your response. We're so excited to celebrate with you!</p>
               <Button 
                 onClick={closeSuccessModal}
