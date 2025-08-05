@@ -16,6 +16,8 @@ import { Calendar, Clock, MapPin, Heart, HeartCrack, Church, Utensils, Instagram
 import couplePhoto from "@assets/DSC06483_1754420233526.jpg";
 import dressCodePhoto from "@assets/DSC06496_1754423222912.jpg";
 import accommodationPhoto from "@assets/DSC06499_1754423483922.jpg";
+import familyPhoto from "@assets/DSC06374_1754423723235.jpg";
+import coupleHugPhoto from "@assets/DSC07072_1754423754367.jpg";
 
 export default function Home() {
   const [showGuestCount, setShowGuestCount] = useState(false);
@@ -305,22 +307,18 @@ export default function Home() {
 
             <div className="text-center">
               <img 
-                src={accommodationPhoto} 
-                alt="Cherise and Gerhard relaxing together outdoors" 
+                src={familyPhoto} 
+                alt="Cherise and Gerhard with their dogs in yellow sweaters" 
                 className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg" 
               />
-              <h4 className="font-playfair text-xl font-semibold mb-2">Accommodations</h4>
-              <p className="text-gray-600">Hotel blocks available</p>
             </div>
 
             <div className="text-center">
               <img 
-                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Elegant wedding decorations" 
+                src={coupleHugPhoto} 
+                alt="Cherise and Gerhard embracing outdoors" 
                 className="w-full h-64 object-cover rounded-2xl mb-4 shadow-lg" 
               />
-              <h4 className="font-playfair text-xl font-semibold mb-2">Registry</h4>
-              <p className="text-gray-600">Your presence is our gift</p>
             </div>
           </div>
         </div>
