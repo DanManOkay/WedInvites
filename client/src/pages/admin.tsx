@@ -418,7 +418,7 @@ export default function Admin() {
                   </label>
                   <Input 
                     type="email" 
-                    value={process.env.ADMIN_EMAIL || "admin@wedding.com"} 
+                    value="admin@wedding.com" 
                     readOnly
                     className="bg-gray-50"
                   />

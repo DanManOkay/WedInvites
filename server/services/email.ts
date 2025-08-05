@@ -78,7 +78,7 @@ class EmailService {
         <div style="font-family: 'Arial', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #FAF9F6;">
           <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
             <div style="text-align: center; margin-bottom: 30px;">
-              <h1 style="color: #A8B5A0; font-size: 32px; margin: 0; font-family: 'Playfair Display', serif;">Sarah & Michael</h1>
+              <h1 style="color: #A8B5A0; font-size: 32px; margin: 0; font-family: 'Playfair Display', serif;">Cherise & Gerhard</h1>
               <div style="width: 60px; height: 2px; background: #D4AF37; margin: 15px auto;"></div>
             </div>
             
@@ -121,7 +121,7 @@ class EmailService {
             
             <div style="text-align: center; margin-top: 30px; padding-top: 25px; border-top: 1px solid #E5E5E5;">
               <p style="color: #A8B5A0; font-size: 18px; margin: 0;">With love,</p>
-              <p style="color: #333; font-size: 24px; margin: 10px 0 0 0; font-family: 'Playfair Display', serif;">Sarah & Michael</p>
+              <p style="color: #333; font-size: 24px; margin: 10px 0 0 0; font-family: 'Playfair Display', serif;">Cherise & Gerhard</p>
             </div>
           </div>
         </div>

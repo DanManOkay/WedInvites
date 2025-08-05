@@ -147,7 +147,7 @@ export default function Home() {
         <div className="relative z-10 text-center text-white px-4 animate-fade-in">
           <div className="glass-effect rounded-3xl p-8 md:p-12 max-w-2xl mx-auto">
             <h1 className="font-playfair text-4xl sm:text-6xl md:text-7xl font-bold mb-6 text-gray-800 animate-float">
-              Sarah & Michael
+              Cherise & Gerhard
             </h1>
             <div className="w-24 h-px bg-gold mx-auto mb-6"></div>
             <p className="font-inter text-lg sm:text-xl md:text-2xl text-gray-700 mb-8">
@@ -358,7 +358,7 @@ export default function Home() {
                         <FormControl>
                           <RadioGroup
                             onValueChange={(value) => field.onChange(parseInt(value))}
-                            defaultValue={field.value?.toString()}
+                            value={field.value?.toString()}
                             className="grid grid-cols-4 gap-2"
                           >
                             {[1, 2, 3, 4].map((num) => (
@@ -366,7 +366,11 @@ export default function Home() {
                                 <RadioGroupItem value={num.toString()} id={`guest-${num}`} className="sr-only peer" />
                                 <label 
                                   htmlFor={`guest-${num}`} 
-                                  className="w-full p-3 text-center border-2 border-gray-200 rounded-xl peer-checked:border-sage peer-checked:bg-sage/10 transition-all cursor-pointer hover:border-sage/50"
+                                  className={`w-full p-3 text-center border-2 rounded-xl transition-all cursor-pointer ${
+                                    field.value === num 
+                                      ? 'border-sage bg-sage/10' 
+                                      : 'border-gray-200 hover:border-sage/50'
+                                  }`}
                                 >
                                   <p className="font-semibold">{num === 4 ? '4+' : num}</p>
                                 </label>
